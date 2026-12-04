@@ -9,6 +9,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     plugins: [react()],
     server: {
+      allowedHosts: true,
       host,
       port,
       strictPort: true,

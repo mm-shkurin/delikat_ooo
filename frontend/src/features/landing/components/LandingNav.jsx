@@ -54,6 +54,7 @@ export function LandingNav({ chrome, onOpenAuth }) {
               href={`#${item.hash}`}
               onClick={(e) => {
                 e.preventDefault()
+                chrome.setMenuOpen(false)
                 chrome.scrollToId(item.hash)
               }}
             >

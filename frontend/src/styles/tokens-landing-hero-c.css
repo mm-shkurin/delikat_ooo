@@ -26,17 +26,35 @@
   backdrop-filter: blur(16px);
 }
 @media (max-width: 1100px) {
+  /* Beat .hero-shell .nav-links { display:flex } — otherwise links stay in the pill. */
+  .hero-shell .nav-links,
   .nav-links {
     display: none;
   }
+  .hero-shell .nav-phone,
   .nav-phone {
     display: none;
   }
+  .hero-shell .burger,
   .burger {
     display: grid;
     place-items: center;
   }
+  .hero-shell .nav-bar,
   .nav-bar {
     grid-template-columns: auto 1fr auto;
+  }
+  .hero-shell .menu-pop,
+  .menu-pop {
+    border-radius: 22px;
+    background: rgba(40, 8, 12, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .hero-shell .menu-pop.open,
+  .menu-pop.open {
+    display: grid;
+    gap: 2px;
   }
 }

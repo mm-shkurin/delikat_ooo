@@ -108,7 +108,7 @@
 
 @media (max-width: 1100px) {
   .nav-links {
-    display: none;
+    display: none !important;
   }
   .nav-phone {
     display: none;

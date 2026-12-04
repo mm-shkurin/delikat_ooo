@@ -1,0 +1,544 @@
+{
+  "generated": "2026-11-15T14:57:11",
+  "root": "C:/Users/trape/OneDrive/Desktop/delikat_ooo",
+  "branch": "main",
+  "head": "e438e87",
+  "scope": "back",
+  "results": [
+    {
+      "id": "DOC-README@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "layer has a README",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "backend/README.md:1: # Backend — Деликат",
+        "backend/README.md:3: Hexagonal layout (как `adaptive-tutor`): **Yandex OAuth**, JWT, Postgres, Redis.",
+        "backend/README.md:5: ## Layout"
+      ]
+    },
+    {
+      "id": "DOC-RUN@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "README documents how to run the layer",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "backend/README.md:7: ```",
+        "backend/README.md:26: ```",
+        "backend/README.md:30: ```bash"
+      ]
+    },
+    {
+      "id": "DOC-CONTAINER@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "README documents the containerized run (Dockerfile/compose)",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "backend/README.md:31: cd infra && copy .env.example .env && docker compose up -d --build",
+        "backend/README.md:33: cd infra && docker compose up -d postgres redis"
+      ]
+    },
+    {
+      "id": "DOC-ARCH@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "README explains the module/layer map, not just commands",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "no match for (?i)architect|архитект|layer|слой|module|модул|feature-sliced|\\bFSD\\b"
+      ]
+    },
+    {
+      "id": "DOC-TESTS@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "README states the prerequisites tests need (DB, services, fixtures)",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "backend/README.md:31: cd infra && copy .env.example .env && docker compose up -d --build",
+        "backend/README.md:33: cd infra && docker compose up -d postgres redis",
+        "backend/README.md:36: pip install -r requirements.txt"
+      ]
+    },
+    {
+      "id": "DOC-ENV@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "an env template exists next to the code that needs it",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "backend/.env.example:1: # Copy → backend/.env for host uvicorn (postgres/redis via published ports).",
+        "backend/.env.example:2: # Fake local demos only — never put real Yandex/JWT secrets here.",
+        "backend/.env.example:4: DATABASE_URL=postgresql+asyncpg://delikat:delikat_dev_password@127.0.0.1:5434/delikat"
+      ]
+    },
+    {
+      "id": "DOC-ENV-CLEAN@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "env template holds placeholders, never real hosts or credentials",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "backend/.env.example:6: CORS_ORIGINS=http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8767,http://localhost:8767,http://127.0.0.1:8080,http://localhost:",
+        "backend/.env.example:9: JWT_ACCESS_SECRET=delikat-dev-access-secret",
+        "backend/.env.example:10: JWT_REFRESH_SECRET=delikat-dev-refresh-secret",
+        "backend/.env.example:11: OAUTH_FRONTEND_CALLBACK_URL=http://127.0.0.1:5173/auth/callback",
+        "backend/.env.example:12: PUBLIC_BASE_URL=http://127.0.0.1:8000",
+        "backend/.env.example:17: YANDEX_CLIENT_ID=yandex-client-id-fake",
+        "backend/.env.example:18: YANDEX_CLIENT_SECRET=yandex-client-secret-fake",
+        "backend/.env.example:19: YANDEX_REDIRECT_URI=http://127.0.0.1:8000/api/v1/auth/oauth/yandex/callback",
+        "infra/.env.example:5: POSTGRES_PASSWORD=delikat_dev_password",
+        "infra/.env.example:20: CORS_ORIGINS=http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8767,http://localhost:8767,http://127.0.0.1:8080,http://localhost:",
+        "infra/.env.example:25: JWT_ACCESS_SECRET=delikat-dev-access-secret",
+        "infra/.env.example:26: JWT_REFRESH_SECRET=delikat-dev-refresh-secret"
+      ]
+    },
+    {
+      "id": "DOC-CHANGELOG@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "a changelog exists for the layer",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "backend/CHANGELOG.md:1: # Changelog",
+        "backend/CHANGELOG.md:3: ## 2026-11-15",
+        "backend/CHANGELOG.md:5: - Staff order list is capped at 500 newest rows; status updates take a row lock before the transition check."
+      ]
+    },
+    {
+      "id": "DOC-CHANGELOG-FRESH@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "changelog keeps pace with the commit stream",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "2 commits since changelog commit 2df4134 (limit 25)"
+      ]
+    },
+    {
+      "id": "DOC-CI@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "CI runs tests and format/lint checks on the release branch",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        ".github/workflows/rules.yml:49: - name: Ruff",
+        ".github/workflows/rules.yml:51: run: ruff check .",
+        ".github/workflows/rules.yml:52: - name: Hermetic pytest"
+      ]
+    },
+    {
+      "id": "DOC-TESTCASES@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "test cases / test plan are committed artifacts, not local files",
+      "regression": false,
+      "status": "UNKNOWN",
+      "evidence": [
+        "no file to inspect under ['backend/docs/testing']"
+      ]
+    },
+    {
+      "id": "DOC-DECISIONS@back",
+      "layer": "back",
+      "category": "docs",
+      "title": "non-obvious choices are written down somewhere discoverable",
+      "regression": false,
+      "status": "FAIL",
+      "evidence": [
+        "no match for (?i)decision|решени|trade-?off|why|почему|ADR"
+      ]
+    },
+    {
+      "id": "ARCH-SIZE@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "no oversized source files",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-PATH-HACK@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "no runtime import-path patching (packaging worked around)",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "backend/alembic/env.py:7: if str(_backend_root) not in sys.path:",
+        "backend/alembic/env.py:8: sys.path.insert(0, str(_backend_root))"
+      ]
+    },
+    {
+      "id": "ARCH-GLOBAL-STATE@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "no cross-request state in module globals (multi-instance safe)",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-ENTRY-CONFIG@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "a linter/formatter config is committed for the layer",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "backend/requirements.txt:15: ruff==0.8.4"
+      ]
+    },
+    {
+      "id": "ARCH-TEST-DOUBLE-STANDARD@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "lint/type rules are not relaxed for test code",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-URL@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "no hardcoded external endpoints (config, not source)",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "backend/application/settings.py:101: yandex_authorize_url=_text(source, \"YANDEX_AUTHORIZE_URL\", \"https://oauth.yandex.ru/authorize\"),",
+        "backend/application/settings.py:102: yandex_token_url=_text(source, \"YANDEX_TOKEN_URL\", \"https://oauth.yandex.ru/token\"),",
+        "backend/application/settings.py:103: yandex_info_url=_text(source, \"YANDEX_INFO_URL\", \"https://login.yandex.ru/info\"),",
+        "backend/adapters/http/auth_router.py:72: secure=str(ctx.settings.public_base_url).lower().startswith(\"https://\"),",
+        "backend/adapters/http/session_cookie.py:22: return str(base).lower().startswith(\"https://\")",
+        "backend/adapters/oauth/fake.py:23: \"https://avatars.yandex.net/get-yapic/0/0-0/islands-200\",",
+        "backend/adapters/oauth/yandex.py:93: return f\"https://avatars.yandex.net/get-yapic/{avatar_id.strip()}/islands-200\""
+      ]
+    },
+    {
+      "id": "SMELL-FS-PATH@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "certificate/asset paths are configurable, not package-relative",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-MAGIC@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "timing/limit constants come from configuration",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-POLICY-IN-CODE@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "allow/deny policy lists are data, not inline literals",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-ENDPOINT-LITERAL@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "API paths come from one route map, not literals at call sites",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "backend/application/main.py:70: app.include_router(auth_router, prefix=\"/api/v1/auth\")",
+        "backend/application/main.py:71: app.include_router(me_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:72: app.include_router(sessions_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:73: app.include_router(catalog_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:74: app.include_router(cart_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:75: app.include_router(orders_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:76: app.include_router(staff_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:77: app.include_router(staff_catalog_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:78: app.include_router(staff_category_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:79: app.include_router(staff_orders_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:80: app.include_router(staff_analytics_router, prefix=\"/api/v1\")",
+        "backend/application/main.py:81: app.include_router(media_router, prefix=\"/api/v1\")"
+      ]
+    },
+    {
+      "id": "SMELL-TYPE-ESCAPE@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "no type-system escape hatches",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-DEAD-CODE@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "no commented-out code or stale TODO/FIXME piles",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-LONG-FUNC@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "no long method carrying a whole flow",
+      "regression": false,
+      "status": "FAIL",
+      "evidence": [
+        "backend/usecase/staff_catalog/validation.py:89: apply_patch() is 60 lines (limit 30)",
+        "backend/usecase/staff_catalog/service.py:43: create_product() is 32 lines (limit 30)",
+        "backend/usecase/cart/service.py:63: add_item() is 37 lines (limit 30)",
+        "backend/application/settings.py:59: load_settings() is 47 lines (limit 30)",
+        "backend/application/main.py:29: create_app() is 53 lines (limit 30)",
+        "backend/application/context.py:60: build_context() is 63 lines (limit 30)",
+        "backend/alembic/versions/0005_shop_cart.py:13: upgrade() is 43 lines (limit 30)",
+        "backend/alembic/versions/0004_catalog.py:14: upgrade() is 55 lines (limit 30)",
+        "backend/adapters/http/staff_catalog_router.py:96: create_staff_product() is 36 lines (limit 30)",
+        "backend/adapters/db/order_persist.py:66: order_row_for() is 36 lines (limit 30)",
+        "backend/adapters/db/cart_store.py:85: save_order() is 38 lines (limit 30)"
+      ]
+    },
+    {
+      "id": "SMELL-DUPLICATION@back",
+      "layer": "back",
+      "category": "smell",
+      "title": "no block duplicated across files (DRY)",
+      "regression": false,
+      "status": "FAIL",
+      "evidence": [
+        "6-line block repeated 2x: backend/adapters/db/account_store.py:64, backend/adapters/db/staff_store.py:54",
+        "6-line block repeated 2x: backend/adapters/db/account_store.py:65, backend/adapters/db/staff_store.py:55",
+        "6-line block repeated 2x: backend/adapters/db/account_store.py:66, backend/adapters/db/staff_store.py:56",
+        "6-line block repeated 2x: backend/adapters/db/cart_store.py:77, backend/usecase/cart/ports.py:15",
+        "6-line block repeated 2x: backend/adapters/db/cart_store.py:78, backend/usecase/cart/ports.py:16",
+        "6-line block repeated 2x: backend/adapters/db/order_persist.py:18, backend/adapters/db/staff_order_store.py:60",
+        "6-line block repeated 2x: backend/adapters/http/catalog_router.py:16, backend/domain/catalog/product.py:6",
+        "6-line block repeated 2x: backend/adapters/http/catalog_router.py:88, backend/adapters/http/staff_catalog_router.py:47",
+        "6-line block repeated 2x: backend/adapters/http/catalog_router.py:89, backend/adapters/http/staff_catalog_router.py:48",
+        "6-line block repeated 2x: backend/adapters/http/catalog_router.py:90, backend/adapters/http/staff_catalog_router.py:49",
+        "6-line block repeated 2x: backend/adapters/http/catalog_router.py:91, backend/adapters/http/staff_catalog_router.py:50",
+        "6-line block repeated 2x: backend/adapters/http/catalog_router.py:92, backend/adapters/http/staff_catalog_router.py:51"
+      ]
+    },
+    {
+      "id": "STYLE-NAMING@back",
+      "layer": "back",
+      "category": "style",
+      "title": "one file-naming convention per directory",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "STYLE-INDENT@back",
+      "layer": "back",
+      "category": "style",
+      "title": "no mixed tab/space indentation inside a file",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SEC-INJECTION@back",
+      "layer": "back",
+      "category": "security",
+      "title": "SECURITY: queries and commands are parameterized, never concatenated",
+      "regression": false,
+      "status": "FAIL",
+      "evidence": [
+        "backend/scripts/fix_alembic_version.py:19: await conn.execute(text(\"UPDATE alembic_version SET version_num = :target\"), {\"target\": target})"
+      ]
+    },
+    {
+      "id": "SEC-SECRET@back",
+      "layer": "back",
+      "category": "security",
+      "title": "SECURITY: no credentials or tokens in tracked source",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SEC-EVAL@back",
+      "layer": "back",
+      "category": "security",
+      "title": "SECURITY: no dynamic evaluation or shell interpolation",
+      "regression": false,
+      "status": "FAIL",
+      "evidence": [
+        "backend/adapters/cache/redis_oauth.py:37: raw = await self.redis.eval(_TAKE, 1, key, expected, str(now_ms), \"1\" if match_browser else \"0\")"
+      ]
+    },
+    {
+      "id": "SEC-TLS-OFF@back",
+      "layer": "back",
+      "category": "security",
+      "title": "SECURITY: TLS verification and CORS are not disabled wholesale",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SEC-FETCHER@back",
+      "layer": "back",
+      "category": "security",
+      "title": "SECURITY: renderers/parsers deny remote resource fetching (SSRF)",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "no match for url_fetcher|resolve_entities\\s*=\\s*False|no_network|block_remote"
+      ]
+    },
+    {
+      "id": "TEST-PRESENT@back",
+      "layer": "back",
+      "category": "tests",
+      "title": "the layer has tests",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "backend/adapters/http/tests/test_catalog_buyer_dto.py:4: def test_buyer_product_payloads_never_expose_hidden():",
+        "backend/adapters/http/tests/test_staff_order_payload.py:9: def test_staff_order_payload_has_card_fields_and_no_phone():",
+        "backend/usecase/tests/test_catalog_http_validation.py:14: def test_catalog_products_invalid_category_returns_400():"
+      ]
+    },
+    {
+      "id": "TEST-SKIPS@back",
+      "layer": "back",
+      "category": "tests",
+      "title": "no silently skipped tests on a fresh checkout",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "TEST-TIMEOUT@back",
+      "layer": "back",
+      "category": "tests",
+      "title": "lock/concurrency tests are bounded by a timeout",
+      "regression": true,
+      "status": "UNKNOWN",
+      "evidence": [
+        "no file to inspect under ['backend']"
+      ]
+    },
+    {
+      "id": "GIT-ARTIFACTS@back",
+      "layer": "back",
+      "category": "git",
+      "title": "no build output, dependencies, or env files tracked",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "GIT-BULK@back",
+      "layer": "back",
+      "category": "git",
+      "title": "no wholesale sync/dump commits",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "ad6cf18|feat(backend): scope orders to the shopper session and stop cookie clobber — 83 files"
+      ]
+    },
+    {
+      "id": "GIT-MESSAGES@back",
+      "layer": "back",
+      "category": "git",
+      "title": "commit subjects follow one readable convention",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "0/33 off-convention"
+      ]
+    },
+    {
+      "id": "GIT-LANGUAGE@back",
+      "layer": "back",
+      "category": "git",
+      "title": "commit subjects stay in one language",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "0 Cyrillic vs 33 Latin subjects"
+      ]
+    },
+    {
+      "id": "GIT-BRANCH-NAMES@back",
+      "layer": "back",
+      "category": "git",
+      "title": "branch names follow the declared workflow prefix scheme",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "GIT-DIRECT-MAIN@back",
+      "layer": "back",
+      "category": "git",
+      "title": "integration branch advances through branches, not direct commits",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "822140f docs(api): append Stage A confirmation audit log",
+        "c10ca53 fix(api): signal truncated staff order lists and cap product search",
+        "2df4134 docs(api): cover staff stories 12-17 in README and changelog",
+        "6911d34 chore(ci): run Ruff and expand hermetic pytest paths",
+        "bb96766 fix(api): harden staff search, uploads, and order status races",
+        "ae974f5 feat(16): owner stats and money from live orders",
+        "8157b2c refactor(15): split order-book test helpers",
+        "a124e17 feat(15): let staff list orders and move their status",
+        "f66eb5b feat(17): let staff edit catalog categories",
+        "fd431ef feat(14): exclude soft-hidden SKUs from buyer catalog and cart add",
+        "720991e docs(14): handoff after spec wave; finish 13 smoke notes",
+        "111dc71 feat(13): staff catalog write API with Postgres image blobs"
+      ]
+    },
+    {
+      "id": "ARCH-BOUNDARY-1@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "domain imports nothing outward",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-BOUNDARY-2@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "usecase free of transport and framework detail",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-BOUNDARY-3@back",
+      "layer": "back",
+      "category": "arch",
+      "title": "delivery layer does not steer persistence",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    }
+  ]
+}

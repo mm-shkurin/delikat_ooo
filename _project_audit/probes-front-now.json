@@ -1,0 +1,555 @@
+{
+  "generated": "2026-11-15T15:54:36",
+  "root": "C:/Users/trape/OneDrive/Desktop/delikat_ooo",
+  "branch": "main",
+  "head": "2d8a712",
+  "scope": "front",
+  "results": [
+    {
+      "id": "DOC-README@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "layer has a README",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "frontend/README.md:1: # Деликат — frontend (prod)",
+        "frontend/README.md:3: React + Vite storefront and staff admin. Reference UI mockup: `../site/`.",
+        "frontend/README.md:4: API contract: `../ProductSpecification/api-specs/store_api.yaml`."
+      ]
+    },
+    {
+      "id": "DOC-RUN@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "README documents how to run the layer",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "frontend/README.md:23: ```bash",
+        "frontend/README.md:28: ```",
+        "frontend/README.md:30: Images come from Docker: `infra/docker-compose.yml` mounts `site/assets` into `frontend/public/assets`. Without Docker, junction `public/ass"
+      ]
+    },
+    {
+      "id": "DOC-CONTAINER@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "README documents the containerized run (Dockerfile/compose)",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "frontend/README.md:30: Images come from Docker: `infra/docker-compose.yml` mounts `site/assets` into `frontend/public/assets`. Without Docker, junction `public/ass",
+        "frontend/README.md:32: ### Containerization",
+        "frontend/README.md:36: docker compose up -d --build frontend backend"
+      ]
+    },
+    {
+      "id": "DOC-ARCH@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "README explains the module/layer map, not just commands",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "frontend/README.md:6: ## Architecture",
+        "frontend/README.md:8: Feature-sliced module map (layers inward):",
+        "frontend/README.md:10: | Layer | Path | Purpose |"
+      ]
+    },
+    {
+      "id": "DOC-TESTS@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "README states the prerequisites tests need (DB, services, fixtures)",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "frontend/README.md:27: npm install",
+        "frontend/README.md:36: docker compose up -d --build frontend backend",
+        "frontend/README.md:71: `npm run ci` runs lint, vitest, and `vite build`. Selenium: `cd ../acceptance && pip install -r requirements.txt && pytest -m frontend`"
+      ]
+    },
+    {
+      "id": "DOC-ENV@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "an env template exists next to the code that needs it",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "frontend/.env.example:1: # Backend for Vite dev proxy (/api → target). Use a placeholder host in templates.",
+        "frontend/.env.example:2: VITE_API_PROXY_TARGET=http://example.com:8000",
+        "frontend/.env.example:4: # Optional: direct API base (leave empty to use same-origin + proxy)"
+      ]
+    },
+    {
+      "id": "DOC-ENV-CLEAN@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "env template holds placeholders, never real hosts or credentials",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "DOC-CHANGELOG@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "a changelog exists for the layer",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "frontend/CHANGELOG.md:1: # Changelog",
+        "frontend/CHANGELOG.md:3: ## 2026-11-15",
+        "frontend/CHANGELOG.md:5: - Auth: HttpOnly `delikat_access` / `delikat_refresh` cookies; SPA keeps JWT out of web storage (memory hint only)."
+      ]
+    },
+    {
+      "id": "DOC-CHANGELOG-FRESH@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "changelog keeps pace with the commit stream",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "4 commits since changelog commit b95a0bc (limit 25)"
+      ]
+    },
+    {
+      "id": "DOC-CI@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "CI runs tests and format/lint checks on the release branch",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        ".github/workflows/rules.yml:49: - name: Ruff",
+        ".github/workflows/rules.yml:51: run: ruff check .",
+        ".github/workflows/rules.yml:52: - name: Hermetic pytest"
+      ]
+    },
+    {
+      "id": "DOC-TESTCASES@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "test cases / test plan are committed artifacts, not local files",
+      "regression": false,
+      "status": "UNKNOWN",
+      "evidence": [
+        "no file to inspect under ['frontend/docs/testing']"
+      ]
+    },
+    {
+      "id": "DOC-DECISIONS@front",
+      "layer": "front",
+      "category": "docs",
+      "title": "non-obvious choices are written down somewhere discoverable",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "frontend/README.md:56: ## Decisions",
+        "frontend/README.md:58: - **Why HttpOnly cookies for JWT:** XSS in the SPA must not be able to read access/refresh tokens from `localStorage` / `sessionStorage` / J",
+        "frontend/README.md:59: - **Why no shared state library yet:** one route owns its data; a cache layer is a trade-off we defer until cross-route duplication appears "
+      ]
+    },
+    {
+      "id": "ARCH-SIZE@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "no oversized source files",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-SIZE-STYLE@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "no oversized stylesheets",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-PATH-HACK@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "no runtime import-path patching (packaging worked around)",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-GLOBAL-STATE@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "no cross-request state in module globals (multi-instance safe)",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-ENTRY-CONFIG@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "a linter/formatter config is committed for the layer",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "frontend/package.json:11: \"lint\": \"eslint src\",",
+        "frontend/package.json:12: \"format:check\": \"prettier --check \\\"src/**/*.{js,jsx,css,json}\\\" \\\"*.json\\\"\",",
+        "frontend/package.json:21: \"@eslint/js\": \"^9.39.5\","
+      ]
+    },
+    {
+      "id": "ARCH-TEST-DOUBLE-STANDARD@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "lint/type rules are not relaxed for test code",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-EXPORT-STYLE@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "one export convention across the layer",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-STATE-LIB@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "a deliberate shared-state/data-cache solution is declared",
+      "regression": true,
+      "status": "WAIVED",
+      "evidence": [
+        "waived until 2027-02-05: Store UI keeps local React state and feature hooks only (frontend/README.md). No zustand or TanStack Query until a cross-route cache is needed. The probe only matches library names in package.json."
+      ]
+    },
+    {
+      "id": "ARCH-STATE-SPREAD@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "related state is grouped, not scattered across many state slots",
+      "regression": true,
+      "status": "WAIVED",
+      "evidence": [
+        "waived until 2027-02-05: Catalog, auth, and cart hooks still keep more than three independent useState slots. Folding them into one reducer waits until a cross-route cache exists."
+      ]
+    },
+    {
+      "id": "ARCH-SCOPED-STYLES@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "component styles are scoped, not global imports",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-DESIGN-TOKENS@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "visual constants come from tokens, not literals",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "ARCH-ENV-ACCESS@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "platform globals reached through a guarded helper",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-URL@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "no hardcoded external endpoints (config, not source)",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-MAGIC@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "timing/limit constants come from configuration",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-POLICY-IN-CODE@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "allow/deny policy lists are data, not inline literals",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-ENDPOINT-LITERAL@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "API paths come from one route map, not literals at call sites",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-POLLING@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "progress is pushed (SSE/WS) or backed off, not naively polled",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-REFETCH-TOKEN@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "mutations update the cache locally, not via a refetch counter",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-NO-ABORT@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "in-flight requests are cancellable on unmount/navigation",
+      "regression": true,
+      "status": "PASS",
+      "evidence": [
+        "frontend/src/app/storeChrome/useCartMutations.js:102: signal,",
+        "frontend/src/app/storeChrome/useCartMutations.js:132: signal,",
+        "frontend/src/features/catalog/useCatalogFeed.js:97: const controller = new AbortController()"
+      ]
+    },
+    {
+      "id": "SMELL-TYPE-ESCAPE@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "no type-system escape hatches",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-DEAD-CODE@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "no commented-out code or stale TODO/FIXME piles",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SMELL-LONG-FUNC@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "no long method carrying a whole flow",
+      "regression": false,
+      "status": "FAIL",
+      "evidence": [
+        "frontend/src/widgets/storeChrome/StoreOverlays.jsx:13: block is 36 lines (limit 30)",
+        "frontend/src/widgets/storeChrome/StoreNavChrome.jsx:18: block is 83 lines (limit 30)",
+        "frontend/src/widgets/storeChrome/ReceiptSheet.jsx:7: block is 35 lines (limit 30)",
+        "frontend/src/widgets/storeChrome/CartSheet.jsx:9: block is 73 lines (limit 30)",
+        "frontend/src/widgets/storeChrome/AuthSheet.jsx:12: block is 114 lines (limit 30)",
+        "frontend/src/widgets/storeChrome/AddressSheet.jsx:4: block is 37 lines (limit 30)",
+        "frontend/src/features/staff/useOrdersPanel.js:6: block is 50 lines (limit 30)",
+        "frontend/src/features/staff/useCategoriesPanel.js:27: block is 142 lines (limit 30)",
+        "frontend/src/features/staff/useCatalogPanel.js:21: block is 150 lines (limit 30)",
+        "frontend/src/features/staff/useAdminPage.js:37: block is 154 lines (limit 30)",
+        "frontend/src/features/staff/logic/staffCatalogForm.js:67: block is 61 lines (limit 30)",
+        "frontend/src/features/staff/components/StatsPanel.jsx:7: block is 33 lines (limit 30)"
+      ]
+    },
+    {
+      "id": "SMELL-DUPLICATION@front",
+      "layer": "front",
+      "category": "smell",
+      "title": "no block duplicated across files (DRY)",
+      "regression": false,
+      "status": "FAIL",
+      "evidence": [
+        "6-line block repeated 2x: frontend/src/features/cart/logic/cartView.js:15, frontend/src/features/checkout/logic/orderView.js:11",
+        "6-line block repeated 2x: frontend/src/features/staff/components/CatalogEditor.jsx:5, frontend/src/features/staff/components/CatalogEditorFields.jsx:4",
+        "6-line block repeated 2x: frontend/src/features/staff/components/MoneyPanel.jsx:10, frontend/src/features/staff/components/StatsPanel.jsx:8",
+        "6-line block repeated 2x: frontend/src/features/staff/components/MoneyPanel.jsx:9, frontend/src/features/staff/components/StatsPanel.jsx:7",
+        "6-line block repeated 2x: frontend/src/features/staff/useAnalyticsPanel.js:19, frontend/src/features/staff/useOrdersPanel.js:20",
+        "6-line block repeated 2x: frontend/src/features/staff/useAnalyticsPanel.js:20, frontend/src/features/staff/useOrdersPanel.js:21"
+      ]
+    },
+    {
+      "id": "STYLE-NAMING@front",
+      "layer": "front",
+      "category": "style",
+      "title": "one file-naming convention per directory",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "STYLE-INDENT@front",
+      "layer": "front",
+      "category": "style",
+      "title": "no mixed tab/space indentation inside a file",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SEC-INJECTION@front",
+      "layer": "front",
+      "category": "security",
+      "title": "SECURITY: queries and commands are parameterized, never concatenated",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SEC-SECRET@front",
+      "layer": "front",
+      "category": "security",
+      "title": "SECURITY: no credentials or tokens in tracked source",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SEC-WEB-STORAGE@front",
+      "layer": "front",
+      "category": "security",
+      "title": "SECURITY: credentials never in web storage (XSS-readable)",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "SEC-RAW-HTML@front",
+      "layer": "front",
+      "category": "security",
+      "title": "SECURITY: no unsanitized HTML sink",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "TEST-PRESENT@front",
+      "layer": "front",
+      "category": "tests",
+      "title": "the layer has tests",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "frontend/src/app/storeChrome/useTheme.test.js:4: describe('normalizeTheme', () => {",
+        "frontend/src/app/storeChrome/useTheme.test.js:5: it('defaults unknown to wine', () => {",
+        "frontend/src/app/storeChrome/useTheme.test.js:10: it('keeps charcoal', () => {"
+      ]
+    },
+    {
+      "id": "TEST-SKIPS@front",
+      "layer": "front",
+      "category": "tests",
+      "title": "no silently skipped tests on a fresh checkout",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "GIT-ARTIFACTS@front",
+      "layer": "front",
+      "category": "git",
+      "title": "no build output, dependencies, or env files tracked",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "GIT-BULK@front",
+      "layer": "front",
+      "category": "git",
+      "title": "no wholesale sync/dump commits",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "b95a0bc|fix(ui): cookie-only auth and close sprint-check style gates — 44 files",
+        "8b36e82|fix(frontend): reuse checkout idempotency key and fix catalog edge states — 80 files"
+      ]
+    },
+    {
+      "id": "GIT-MESSAGES@front",
+      "layer": "front",
+      "category": "git",
+      "title": "commit subjects follow one readable convention",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "0/39 off-convention"
+      ]
+    },
+    {
+      "id": "GIT-LANGUAGE@front",
+      "layer": "front",
+      "category": "git",
+      "title": "commit subjects stay in one language",
+      "regression": false,
+      "status": "PASS",
+      "evidence": [
+        "0 Cyrillic vs 39 Latin subjects"
+      ]
+    },
+    {
+      "id": "GIT-BRANCH-NAMES@front",
+      "layer": "front",
+      "category": "git",
+      "title": "branch names follow the declared workflow prefix scheme",
+      "regression": false,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "GIT-DIRECT-MAIN@front",
+      "layer": "front",
+      "category": "git",
+      "title": "integration branch advances through branches, not direct commits",
+      "regression": true,
+      "status": "FAIL",
+      "evidence": [
+        "2d8a712 fix(ui): keep CSS under size budget and route storage via helpers",
+        "b121ab6 chore(ui): prettier-clean tree and shared useUnmountSignal",
+        "aaa8fc2 fix(auth): omit JWT strings from exchange JSON and lift chrome widgets",
+        "5ceff77 fix(ui): drop JWT strings from SPA session path",
+        "b95a0bc fix(ui): cookie-only auth and close sprint-check style gates",
+        "e438e87 docs(ui): close Stage A frontend below 2.5 target",
+        "00e1925 fix(ui): migrate legacy localStorage JWT on session read",
+        "1a5f9ac docs(ui): append Stage A iteration 9 audit log",
+        "13b2a35 fix(ui): move staff JWT to sessionStorage and finish CSS splits",
+        "0b5bd8d fix(ui): proactive JWT refresh, CSS splits, and OrderCard RTL smoke",
+        "31bae46 fix(ui): abort staff panel fetches and cover staff body guards",
+        "30b7a3f fix(ui): abort category reloads and share property filter options"
+      ]
+    },
+    {
+      "id": "ARCH-BOUNDARY-1@front",
+      "layer": "front",
+      "category": "arch",
+      "title": "shared layer does not import features",
+      "regression": true,
+      "status": "PASS",
+      "evidence": []
+    }
+  ]
+}

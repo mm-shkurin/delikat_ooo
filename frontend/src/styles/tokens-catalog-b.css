@@ -10,6 +10,21 @@
   z-index: 1;
   overflow: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  overscroll-behavior: contain;
+}
+.dish-grab {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  margin: -8px auto 4px;
+  background: rgba(255, 255, 255, 0.28);
+  flex: 0 0 auto;
+}
+.dish-panel.is-swiping {
+  will-change: transform, opacity;
+}
+.dish-panel.is-swiping img {
+  pointer-events: none;
 }
 .dish-sheet h2 {
   margin: 0;

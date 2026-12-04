@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSwipeDownDismiss } from '../../../shared/hooks/useSwipeDownDismiss'
 import { safeImageUrl } from '../../../shared/ui/safeImageUrl'
 import { productPanelCopy } from '../logic/storefront'
 
@@ -15,6 +16,7 @@ import { productPanelCopy } from '../logic/storefront'
 export function ProductPanel({ detail, loading, failed = false, notFound = false, chrome, onClose }) {
   const [weight, setWeight] = useState('')
   const [qty, setQty] = useState(1)
+  const swipe = useSwipeDownDismiss({ onDismiss: onClose })
 
   useEffect(() => {
     if (!detail) return
@@ -22,9 +24,22 @@ export function ProductPanel({ detail, loading, failed = false, notFound = false
     setQty(1)
   }, [detail?.id, detail])
 
+  const panelClass = `panel dish-panel${swipe.panelProps.className ? ` ${swipe.panelProps.className}` : ''}`
+
   if (loading || !detail) {
     return (
-      <div className="panel dish-panel" id="product" role="dialog" aria-modal="true" aria-labelledby="product-title">
+      <div
+        className={panelClass}
+        id="product"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-title"
+        onPointerDown={swipe.panelProps.onPointerDown}
+        onPointerMove={swipe.panelProps.onPointerMove}
+        onPointerUp={swipe.panelProps.onPointerUp}
+        onPointerCancel={swipe.panelProps.onPointerCancel}
+        style={swipe.panelProps.style}
+      >
         <button className="close" type="button" aria-label="Закрыть" onClick={onClose}>
           ×
         </button>
@@ -39,14 +54,26 @@ export function ProductPanel({ detail, loading, failed = false, notFound = false
   const imageSrc = safeImageUrl(detail.imageUrl)
 
   return (
-    <div className="panel dish-panel" id="product" role="dialog" aria-modal="true" aria-labelledby="product-title">
+    <div
+      className={panelClass}
+      id="product"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-title"
+      onPointerDown={swipe.panelProps.onPointerDown}
+      onPointerMove={swipe.panelProps.onPointerMove}
+      onPointerUp={swipe.panelProps.onPointerUp}
+      onPointerCancel={swipe.panelProps.onPointerCancel}
+      style={swipe.panelProps.style}
+    >
       <div className="dish-visual">
         <button className="close" type="button" aria-label="Закрыть" onClick={onClose}>
           ×
         </button>
-        {imageSrc ? <img src={imageSrc} alt={detail.name} /> : null}
+        {imageSrc ? <img src={imageSrc} alt={detail.name} draggable={false} /> : null}
       </div>
       <div className="dish-sheet">
+        <div className="dish-grab" aria-hidden="true" />
         <h2 id="product-title">{detail.name}</h2>
         <p className="price-lg">
           {detail.was ? <s>{chrome.rub(detail.was)}</s> : null}

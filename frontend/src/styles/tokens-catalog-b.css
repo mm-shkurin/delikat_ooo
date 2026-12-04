@@ -110,12 +110,22 @@
   .nav-links {
     display: none !important;
   }
-  .nav-phone {
+  .nav-phone,
+  .nav-chip,
+  .theme-toggle {
     display: none;
   }
   .burger {
     display: grid;
     place-items: center;
+  }
+  .nav-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .nav-right {
+    gap: 6px;
   }
   .grid {
     grid-template-columns: repeat(2, 1fr);

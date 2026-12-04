@@ -91,28 +91,6 @@
   color: #fff;
   font-weight: 700;
 }
-.menu-pop {
-  display: none;
-  margin-top: 10px;
-  border-radius: 22px;
-  padding: 10px;
+.menu-drawer:not(.glass) {
   background: var(--menu-pop);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(18px);
-  transition: background 0.35s ease;
-}
-.menu-pop.open {
-  display: grid;
-  gap: 2px;
-}
-.menu-pop a,
-.menu-pop button {
-  border: 0;
-  background: transparent;
-  text-align: left;
-  padding: 12px 14px;
-  font-weight: 700;
-  color: #fff;
-  border-radius: 14px;
-  font-size: 14px;
 }

@@ -59,29 +59,88 @@
   color: #fff;
   font-weight: 700;
 }
-.menu-pop {
-  display: none;
-  margin-top: 10px;
-  border-radius: 22px;
-  padding: 10px;
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
 }
-.menu-pop.open {
+.menu-scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.menu-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  width: min(320px, 86vw);
   display: grid;
-  gap: 2px;
+  align-content: start;
+  gap: 4px;
+  padding: 20px 16px 28px;
+  margin: 0;
+  border-radius: 24px 0 0 24px;
+  background: rgba(40, 8, 12, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 0;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.35);
+  transform: translateX(105%);
+  transition: transform 0.28s ease;
+  pointer-events: none;
 }
-.menu-pop a,
-.menu-pop button {
+.menu-drawer.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.menu-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 4px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.menu-drawer-title {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.menu-drawer-close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+.menu-drawer a,
+.menu-drawer button:not(.menu-drawer-close) {
   border: 0;
   background: transparent;
   text-align: left;
-  padding: 12px 14px;
+  padding: 14px 14px;
   font-weight: 700;
   color: #fff;
   border-radius: 14px;
-  font-size: 14px;
+  font-size: 15px;
 }
-.menu-pop a:hover,
-.menu-pop button:hover {
+.menu-drawer a:hover,
+.menu-drawer button:not(.menu-drawer-close):hover {
   background: rgba(255, 255, 255, 0.1);
 }
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { StoreNavChrome } from '../../../widgets/storeChrome/StoreNavChrome'
+import { MobileNavDrawer } from '../../../widgets/storeChrome/MobileNavDrawer'
 
 const NAV_LINKS = [
   { to: '/catalog', label: 'Каталог', external: false },
@@ -18,6 +19,8 @@ const NAV_LINKS = [
  * }} props
  */
 export function LandingNav({ chrome, onOpenAuth }) {
+  const closeMenu = () => chrome.setMenuOpen(false)
+
   return (
     <header className="nav wrap">
       <div className="nav-bar">
@@ -46,7 +49,7 @@ export function LandingNav({ chrome, onOpenAuth }) {
         </nav>
         <StoreNavChrome chrome={chrome} onOpenAuth={onOpenAuth} />
       </div>
-      <div className={`menu-pop glass${chrome.menuOpen ? ' open' : ''}`} id="menu-pop">
+      <MobileNavDrawer open={chrome.menuOpen} onClose={closeMenu} glass>
         {NAV_LINKS.map((item) =>
           item.hash ? (
             <a
@@ -54,22 +57,28 @@ export function LandingNav({ chrome, onOpenAuth }) {
               href={`#${item.hash}`}
               onClick={(e) => {
                 e.preventDefault()
-                chrome.setMenuOpen(false)
+                closeMenu()
                 chrome.scrollToId(item.hash)
               }}
             >
               {item.label}
             </a>
           ) : (
-            <Link key={`m-${item.to}`} to={item.to} onClick={() => chrome.setMenuOpen(false)}>
+            <Link key={`m-${item.to}`} to={item.to} onClick={closeMenu}>
               {item.label}
             </Link>
           ),
         )}
-        <button type="button" onClick={() => chrome.openLayer('address')}>
+        <button
+          type="button"
+          onClick={() => {
+            closeMenu()
+            chrome.openLayer('address')
+          }}
+        >
           Адрес доставки
         </button>
-      </div>
+      </MobileNavDrawer>
     </header>
   )
 }

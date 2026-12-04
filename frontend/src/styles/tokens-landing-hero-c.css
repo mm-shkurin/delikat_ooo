@@ -29,10 +29,14 @@
   /* Beat .hero-shell .nav-links { display:flex } — otherwise links stay in the pill. */
   .hero-shell .nav-links,
   .nav-links {
-    display: none;
+    display: none !important;
   }
   .hero-shell .nav-phone,
-  .nav-phone {
+  .nav-phone,
+  .hero-shell .nav-chip,
+  .nav-chip,
+  .hero-shell .theme-toggle,
+  .theme-toggle {
     display: none;
   }
   .hero-shell .burger,
@@ -42,19 +46,18 @@
   }
   .hero-shell .nav-bar,
   .nav-bar {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 12px;
   }
-  .hero-shell .menu-pop,
-  .menu-pop {
-    border-radius: 22px;
-    background: rgba(40, 8, 12, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+  .hero-shell .nav-right,
+  .nav-right {
+    gap: 6px;
+    min-width: 0;
   }
-  .hero-shell .menu-pop.open,
-  .menu-pop.open {
-    display: grid;
-    gap: 2px;
+  .hero-shell .logo-img,
+  .logo-img {
+    height: 36px;
+    max-width: min(160px, 38vw);
   }
 }
